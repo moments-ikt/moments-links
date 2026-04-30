@@ -219,8 +219,21 @@
           var fetchHeaders = { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY };
 
           var fetchUrl = type === 'event'
-            ? SUPABASE_URL + '/rest/v1/event?id=eq.' + id + '&select=title,description'
+            ? SUPABASE_URL + '/rest/v1/event?id=eq.' + id + '&select=title,description,image_path'
             : SUPABASE_URL + '/rest/v1/group?id=eq.' + id + '&select=title,description,header_image_path';
+
+          function stripHtml(html) {
+            return String(html)
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/&nbsp;/g, ' ')
+              .replace(/&amp;/g, '&')
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;/g, "'")
+              .replace(/\s+/g, ' ')
+              .trim();
+          }
 
           fetch(fetchUrl, { headers: fetchHeaders })
             .then(function(r) {
@@ -237,23 +250,30 @@
               }
 
               if (item.description && subtitle) {
-                var desc = item.description.length > 150
-                  ? item.description.substring(0, 150) + '\u2026'
-                  : item.description;
+                var clean = stripHtml(item.description);
+                var desc = clean.length > 150 ? clean.substring(0, 150) + '\u2026' : clean;
                 subtitle.textContent = desc;
               }
 
+              function imageUrl(p) {
+                return p.indexOf('http') === 0 ? p : SUPABASE_URL + '/storage/v1/object/public/event_images/' + p;
+              }
+
               if (type === 'group' && item.header_image_path) {
-                loadPreviewImage(SUPABASE_URL + '/storage/v1/object/public/event_images/' + item.header_image_path);
+                loadPreviewImage(imageUrl(item.header_image_path));
               } else if (type === 'event') {
-                fetch(SUPABASE_URL + '/rest/v1/event_images?event_id=eq.' + id + '&select=image_path&order=sort_order.asc&limit=1', { headers: fetchHeaders })
-                  .then(function(r) { return r.json(); })
-                  .then(function(imgs) {
-                    if (imgs && imgs.length && imgs[0] && imgs[0].image_path) {
-                      loadPreviewImage(SUPABASE_URL + '/storage/v1/object/public/event_images/' + imgs[0].image_path);
-                    }
-                  })
-                  .catch(function() {});
+                if (item.image_path) {
+                  loadPreviewImage(imageUrl(item.image_path));
+                } else {
+                  fetch(SUPABASE_URL + '/rest/v1/event_images?event_id=eq.' + id + '&select=image_path&order=sort_order.asc&limit=1', { headers: fetchHeaders })
+                    .then(function(r) { return r.json(); })
+                    .then(function(imgs) {
+                      if (imgs && imgs.length && imgs[0] && imgs[0].image_path) {
+                        loadPreviewImage(imageUrl(imgs[0].image_path));
+                      }
+                    })
+                    .catch(function() {});
+                }
               }
             })
             .catch(function(err) {
