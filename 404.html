@@ -146,7 +146,15 @@
       var match = path.match(/^\/(event|group|profile)\/([a-zA-Z0-9-]+)/);
       var type = match ? match[1] : null;
       var id = match ? match[2] : null;
-      var appUrl = (type && id) ? 'momentsapp://' + type + '/' + id : null;
+      // Route directly to in-app routes that handle fetching by ID.
+      // The /event/[id] and /profile/[id] deep-link files in older app builds
+      // require local cache and render blank for unknown items, so we bypass them.
+      var appUrlMap = {
+        event: 'momentsapp://event?eventId=' + id,
+        group: 'momentsapp://group/' + id,
+        profile: 'momentsapp://viewProfile?profileId=' + id,
+      };
+      var appUrl = (type && id) ? appUrlMap[type] : null;
 
       var heading = document.getElementById('heading');
       var subtitle = document.getElementById('subtitle');
