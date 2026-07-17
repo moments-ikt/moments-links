@@ -143,8 +143,12 @@
       var APP_STORE = 'https://apps.apple.com/no/app/moments-aktiviteter/id6670760989?l=nb';
       var path = window.location.pathname;
       var fullUrl = window.location.href;
-      var match = path.match(/^\/(event|group|profile)\/([a-zA-Z0-9-]+)/);
-      var type = match ? match[1] : null;
+      // Gruppeinvitasjoner må matches FØR generisk /group/<id> — ellers
+      // tolkes «invite» som gruppe-id.
+      var inviteMatch = path.match(/^\/group\/invite\/([a-zA-Z0-9]+)/);
+      var inviteCode = inviteMatch ? inviteMatch[1] : null;
+      var match = inviteCode ? null : path.match(/^\/(event|group|profile)\/([a-zA-Z0-9-]+)/);
+      var type = inviteCode ? 'invite' : (match ? match[1] : null);
       var id = match ? match[2] : null;
       // Route directly to in-app routes that handle fetching by ID.
       // The /event/[id] and /profile/[id] deep-link files in older app builds
@@ -154,7 +158,9 @@
         group: 'momentsapp://group/' + id,
         profile: 'momentsapp://viewProfile?profileId=' + id,
       };
-      var appUrl = (type && id) ? appUrlMap[type] : null;
+      var appUrl = inviteCode
+        ? 'momentsapp://groupInvite?code=' + inviteCode
+        : ((type && id) ? appUrlMap[type] : null);
 
       var heading = document.getElementById('heading');
       var subtitle = document.getElementById('subtitle');
@@ -164,9 +170,42 @@
 
       // --- Type badge ---
       if (type && badge) {
-        var typeLabels = { event: 'Activity', group: 'Group', profile: 'Profile' };
+        var typeLabels = { event: 'Activity', group: 'Group', profile: 'Profile', invite: 'Invitasjon' };
         badge.textContent = typeLabels[type] || '';
         badge.style.display = 'inline-block';
+      }
+
+      // --- Invitasjonsside: kode + instruks + gruppenavn via anon-RPC ---
+      if (inviteCode) {
+        if (heading) { heading.textContent = 'Du er invitert! \uD83D\uDC4B'; }
+        if (subtitle) {
+          subtitle.innerHTML = 'Bli med i gruppen p\u00e5 Moments.<br><br>' +
+            'Har du ikke appen? Last den ned \u2014 og trykk lenken i meldingen ' +
+            'en gang til etterp\u00e5, eller lim inn koden under Grupper i appen:' +
+            '<br><br><code style="font-size:15px;background:#F3F2F8;padding:8px 14px;' +
+            'border-radius:10px;display:inline-block;letter-spacing:1px;">' +
+            inviteCode + '</code>';
+        }
+        try {
+          var SUPA = 'https://ynuvtpkdxvzlmfqbuvvn.supabase.co';
+          var AK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InludXZ0cGtkeHZ6bG1mcWJ1dnZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTIyNDYwNzQsImV4cCI6MjAyNzgyMjA3NH0.mua9EwOROb26EnU7HOTl8thxIzBJ_ox52jzVVDCYfjg';
+          fetch(SUPA + '/rest/v1/rpc/get_group_invite_preview', {
+            method: 'POST',
+            headers: { 'apikey': AK, 'Authorization': 'Bearer ' + AK, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_code: inviteCode })
+          }).then(function(r){ return r.json(); }).then(function(rows){
+            var row = rows && rows[0];
+            if (!row) { return; }
+            if (row.expired) {
+              if (heading) { heading.textContent = 'Invitasjonen er utl\u00f8pt'; }
+              if (subtitle) { subtitle.innerHTML = 'Be den som inviterte deg om en ny lenke \u2014 de lages p\u00e5 gruppesiden i appen.'; }
+              return;
+            }
+            if (heading) { heading.textContent = 'Bli med i \u00ab' + row.title + '\u00bb \uD83D\uDC4B'; }
+            var ogT = document.querySelector('meta[property="og:title"]');
+            if (ogT) { ogT.setAttribute('content', 'Bli med i ' + row.title + ' p\u00e5 Moments'); }
+          }).catch(function(){});
+        } catch (e) {}
       }
 
       // --- Fallback heading if no type ---
