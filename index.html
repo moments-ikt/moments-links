@@ -15,7 +15,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-      background: #FFFFFF;
+      background: linear-gradient(160deg,#FFFFFF 0%,#F3EBFF 38%,#EBDCFF 72%,#F7E8EE 100%);
       color: #30234B;
       min-height: 100vh;
       display: flex;
@@ -26,19 +26,11 @@
       text-align: center;
     }
     .logo {
-      width: 80px;
-      height: 80px;
-      background: #30234B;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      box-shadow: 0 10px 26px rgba(48,35,75,0.25);
       margin-bottom: 24px;
-    }
-    .logo span {
-      color: white;
-      font-size: 36px;
-      font-weight: 700;
     }
     h1 {
       font-size: 28px;
@@ -55,8 +47,9 @@
     }
     .download-btn {
       display: inline-block;
-      background: #30234B;
-      color: white;
+      background: linear-gradient(100deg,rgba(212,187,255,0.95),rgba(244,193,217,0.95),rgba(250,215,192,0.95));
+      box-shadow: 0 16px 40px rgba(142,99,206,0.35);
+      color: #30234B;
       font-size: 16px;
       font-weight: 600;
       padding: 14px 40px;
@@ -77,9 +70,9 @@
   </style>
 </head>
 <body>
-  <div class="logo"><span>M</span></div>
+  <img class="logo" src="/apple-touch-icon.png" alt="Moments">
   <h1>Moments</h1>
-  <p class="subtitle">Discover activities, join groups, and meet new people.</p>
+  <p class="subtitle">Every event in one app — picks tuned to your taste, and private groups for your people.</p>
   <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
     <a class="download-btn" href="https://apps.apple.com/no/app/moments-aktiviteter/id6670760989?l=nb">Download from App Store</a>
     <a class="download-btn" href="https://play.google.com/store/apps/details?id=no.momentsapp" style="background:transparent;color:#30234B;border:1.5px solid #E0E0E0;font-size:15px;font-weight:500;padding:12px 32px;">Download from Google Play</a>
