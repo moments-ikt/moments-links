@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moments – Meet new people</title>
+  <title>Moments – Every event in one app</title>
   <meta name="apple-itunes-app" content="app-id=6670760989">
-  <meta name="description" content="Discover activities, join groups, and meet new people with Moments.">
-  <meta property="og:title" content="Moments – Meet new people">
-  <meta property="og:description" content="Discover activities, join groups, and meet new people with Moments.">
+  <meta name="description" content="Every event in one app — picks tuned to your taste, and private groups for your people.">
+  <meta property="og:title" content="Moments – Every event in one app">
+  <meta property="og:description" content="Picks tuned to your taste, and private groups for your people.">
   <meta property="og:image" content="https://event.momentsapp.no/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,62 +21,81 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
       text-align: center;
+      padding: 48px 24px 40px;
+      overflow-x: hidden;
     }
     .logo {
-      width: 92px;
-      height: 92px;
-      border-radius: 24px;
+      width: 84px; height: 84px; border-radius: 22px;
       box-shadow: 0 10px 26px rgba(48,35,75,0.25);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     h1 {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #30234B;
+      font-size: 34px; font-weight: 600; letter-spacing: -0.5px;
+      color: #0a0909; line-height: 1.1; margin-bottom: 12px;
     }
     .subtitle {
-      font-size: 16px;
-      color: #666;
-      margin-bottom: 32px;
-      line-height: 1.5;
-      max-width: 320px;
+      font-size: 17px; color: rgba(48,35,75,0.65);
+      line-height: 1.45; max-width: 340px; margin-bottom: 26px;
     }
     .download-btn {
       display: inline-block;
       background: linear-gradient(100deg,rgba(212,187,255,0.95),rgba(244,193,217,0.95),rgba(250,215,192,0.95));
       box-shadow: 0 16px 40px rgba(142,99,206,0.35);
-      color: #30234B;
-      font-size: 16px;
-      font-weight: 600;
-      padding: 14px 40px;
-      border-radius: 12px;
-      text-decoration: none;
-      margin-bottom: 16px;
+      color: #30234B; font-size: 17px; font-weight: 600;
+      padding: 16px 46px; border-radius: 30px; text-decoration: none;
     }
     .download-btn:active { opacity: 0.9; }
-    .linktree {
-      font-size: 13px;
-      color: #999;
-      margin-top: 24px;
+    .features {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 26px 0 10px;
     }
-    .linktree a {
-      color: #7B61FF;
-      text-decoration: none;
+    .chip {
+      background: #fff; border: 0.5px solid rgba(201,149,248,0.35);
+      box-shadow: 0 8px 22px rgba(48,35,75,0.10);
+      border-radius: 20px; padding: 9px 16px;
+      font-size: 14px; font-weight: 600; color: #30234B; white-space: nowrap;
+    }
+    .phones {
+      position: relative; width: 100%; max-width: 420px;
+      height: 460px; margin-top: 26px;
+    }
+    .phone {
+      position: absolute; width: 58%; border-radius: 34px;
+      overflow: hidden; background: #fff; border: 7px solid #fff;
+      box-shadow: 0 30px 70px rgba(48,35,75,0.30);
+      height: 420px;
+    }
+    .phone img { width: 100%; display: block; }
+    .phone.feed  { left: 2%; top: 0; transform: rotate(-4deg); z-index: 2; }
+    .phone.feed img { margin-top: -8%; }
+    .phone.group { right: 2%; top: 40px; transform: rotate(4deg); z-index: 1; }
+    .phone.group img { margin-top: -52%; }
+    .foot {
+      margin-top: 28px; font-size: 13px; color: rgba(48,35,75,0.5);
+    }
+    .foot a { color: #8E5BD0; text-decoration: none; }
+    @media (min-width: 700px) {
+      h1 { font-size: 44px; }
+      .phones { max-width: 560px; height: 560px; }
+      .phone { height: 520px; }
     }
   </style>
 </head>
 <body>
   <img class="logo" src="/apple-touch-icon.png" alt="Moments">
-  <h1>Moments</h1>
+  <h1>Your city. Your taste.<br>Your crew.</h1>
   <p class="subtitle">Every event in one app — picks tuned to your taste, and private groups for your people.</p>
-  <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
-    <a class="download-btn" href="https://apps.apple.com/no/app/moments-aktiviteter/id6670760989?l=nb">Download from App Store</a>
-    <a class="download-btn" href="https://play.google.com/store/apps/details?id=no.momentsapp" style="background:transparent;color:#30234B;border:1.5px solid #E0E0E0;font-size:15px;font-weight:500;padding:12px 32px;">Download from Google Play</a>
+  <a class="download-btn" href="https://apps.apple.com/no/app/moments-aktiviteter/id6670760989?l=nb">Download on the App&nbsp;Store</a>
+  <div class="features">
+    <span class="chip">✨ Tuned to you</span>
+    <span class="chip">🔒 Private groups</span>
+    <span class="chip">📅 Fresh every week</span>
   </div>
-  <div class="linktree">Find us on <a href="https://linktr.ee/Moments_App">Linktree</a></div>
+  <div class="phones">
+    <div class="phone feed"><img src="/phone-feed.png" alt="Your weekly picks in Moments"></div>
+    <div class="phone group"><img src="/phone-group.png" alt="Private group in Moments"></div>
+  </div>
+  <div class="foot">Also on <a href="https://www.instagram.com/moments_norge/">Instagram</a></div>
 </body>
 </html>
