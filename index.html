@@ -84,9 +84,9 @@
 </head>
 <body>
   <img class="logo" src="/apple-touch-icon.png" alt="Moments">
-  <h1>Your city. Your taste.<br>Your crew.</h1>
+  <h1 id="headline">Your city. Your taste.<br>Your crew.</h1>
   <p class="subtitle">Every event in one app — picks tuned to your taste, and private groups for your people.</p>
-  <a class="download-btn" href="https://apps.apple.com/no/app/moments-aktiviteter/id6670760989?l=nb">Download on the App&nbsp;Store</a>
+  <a class="download-btn" href="https://apps.apple.com/app/id6670760989">Download on the App&nbsp;Store</a>
   <div class="features">
     <span class="chip">✨ Tuned to you</span>
     <span class="chip">🔒 Private groups</span>
@@ -97,5 +97,18 @@
     <div class="phone group"><img src="/phone-group.png" alt="Private group in Moments"></div>
   </div>
   <div class="foot">Also on <a href="https://www.instagram.com/moments_norge/">Instagram</a></div>
+  <script>
+    // Speil annonse-teksten for Lisboa-publikummet ("All of Lisbon. Your taste. Your crew.")
+    // uten å endre annonsens URL: ?c=lisbon vinner, ellers tidssone/språk-deteksjon.
+    (function () {
+      var p = new URLSearchParams(location.search).get('c');
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var pt = (navigator.language || '').toLowerCase().indexOf('pt') === 0;
+      if (p === 'lisbon' || (p === null && (tz === 'Europe/Lisbon' || pt))) {
+        document.getElementById('headline').innerHTML = 'All of Lisbon.<br>Your taste. Your crew.';
+      }
+    })();
+  </script>
 </body>
 </html>
