@@ -87,7 +87,7 @@
   <img class="logo" src="/apple-touch-icon.png" alt="Moments">
   <h1 id="headline">Your city. Your taste.<br>Your crew.</h1>
   <p class="subtitle">Every event in one app — picks tuned to your taste, and private groups for your people.</p>
-  <a class="download-btn" href="https://apps.apple.com/app/id6670760989">Download on the App&nbsp;Store</a>
+  <a class="download-btn" id="downloadBtn" href="https://apps.apple.com/app/id6670760989">Download Moments</a>
   <div class="features">
     <span class="chip">✨ Tuned to you</span>
     <span class="chip">🔒 Private groups</span>
@@ -102,6 +102,14 @@
     // Speil annonse-teksten for Lisboa-publikummet ("All of Lisbon. Your taste. Your crew.")
     // uten å endre annonsens URL: ?c=lisbon vinner, ellers tidssone/språk-deteksjon.
     (function () {
+      var downloadBtn = document.getElementById('downloadBtn');
+      var android = /android/i.test(navigator.userAgent || '');
+      if (downloadBtn && android) {
+        downloadBtn.href = 'https://play.google.com/store/apps/details?id=no.momentsapp';
+        downloadBtn.textContent = 'Get it on Google Play';
+      } else if (downloadBtn) {
+        downloadBtn.textContent = 'Download on the App Store';
+      }
       var p = new URLSearchParams(location.search).get('c');
       var tz = '';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}

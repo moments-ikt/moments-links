@@ -132,7 +132,7 @@
   <div id="logoContainer"><div class="logo" style="background-color:#30234B;"><span style="color:#FFFFFF;">M</span></div></div>
   <div class="type-badge" id="typeBadge" style="display:none;color:#30234B;background-color:#F3F2F8;"></div>
   <h1 id="heading" style="color:#30234B;">View this in Moments</h1>
-  <p class="subtitle" id="subtitle" style="color:#666666;">Tap to open in the app. If you don't have it yet, download it from the App Store.</p>
+  <p class="subtitle" id="subtitle" style="color:#666666;">Tap to open in the app. If you don't have it yet, download Moments below.</p>
   <div class="links">
     <a class="open-btn" id="openBtn" href="https://apps.apple.com/app/id6670760989" style="color:#FFFFFF;background-color:#30234B;">Open in app</a>
     <a class="download-btn" id="downloadBtn" href="https://apps.apple.com/app/id6670760989" style="color:#30234B;background-color:transparent;border-color:#E0E0E0;">Download from App Store</a>
@@ -144,6 +144,10 @@
     try {
     (function() {
       var APP_STORE = 'https://apps.apple.com/app/id6670760989';
+      var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=no.momentsapp';
+      var isAndroid = /android/i.test(navigator.userAgent || '');
+      var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      var STORE = isAndroid ? GOOGLE_PLAY : APP_STORE;
       var path = window.location.pathname;
       var fullUrl = window.location.href;
       // Gruppeinvitasjoner må matches FØR generisk /group/<id> — ellers
@@ -168,8 +172,14 @@
       var heading = document.getElementById('heading');
       var subtitle = document.getElementById('subtitle');
       var openBtn = document.getElementById('openBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var googlePlayBtn = document.getElementById('googlePlayBtn');
       var badge = document.getElementById('typeBadge');
       var logoContainer = document.getElementById('logoContainer');
+
+      if (isAndroid && downloadBtn) { downloadBtn.style.display = 'none'; }
+      if (isIos && googlePlayBtn) { googlePlayBtn.style.display = 'none'; }
+      if (openBtn && !appUrl) { openBtn.href = STORE; }
 
       // --- Type badge ---
       if (type && badge) {
@@ -240,7 +250,7 @@
 
           var redirectTimer = setTimeout(function() {
             if (!document.hidden) {
-              window.location.href = APP_STORE;
+              window.location.href = STORE;
             }
           }, 2500);
 
