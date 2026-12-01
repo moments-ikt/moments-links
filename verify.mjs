@@ -24,6 +24,10 @@ for (const file of ["index.html", "404.html"]) {
   assert.match(html, /android/i);
 }
 
+const home = await readFile(new URL("./index.html", import.meta.url), "utf8");
+const canonicals = [...home.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+assert.deepEqual(canonicals.map((match) => match[1]), ["https://moments.community/"]);
+
 const fallback = await readFile(new URL("./404.html", import.meta.url), "utf8");
 assert.match(fallback, /var STORE = isAndroid \? GOOGLE_PLAY : APP_STORE/);
 assert.match(fallback, /window\.location\.href = STORE/);
